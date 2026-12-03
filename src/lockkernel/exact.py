@@ -208,7 +208,7 @@ def class_exact(deltas: ArrayLike, populations: ArrayLike, chiN: float,
     state is propagated from the previous one, forwards or backwards (the
     evolution is unitary).  Before 1.3.0 a time earlier than the one before
     it was skipped, so the state of the LATER time was returned for it (for
-    times [1.0, 0.2] on the system of README example 9 both entries gave
+    times [1.0, 0.2] on the system of docs example 9 both entries gave
     R = 0.677579; the right value at t = 0.2 is 0.984316).
 
     Returns (contrast, xi2), each an array over `times`.

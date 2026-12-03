@@ -916,7 +916,7 @@ def eps_window(line: LineShape, kernel: Kernel, rel_tol: float = 0.01,
     differs from the onset exponent beta by `rel_tol` (relative).
     Below eps_max the local slope of the branch is within rel_tol of
     beta everywhere, so a power law fitted there is biased by less than
-    that; points above it bend the fit (README example 10).  A planning
+    that; points above it bend the fit (docs example 10).  A planning
     tool: choose the range of couplings to measure from it, then the
     number of points from `lockkernel.measured.plan_fit`.
 
