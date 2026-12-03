@@ -3,7 +3,7 @@ fits of measured data with it (fit_exact_branch).
 
 References, all independent of the package's integrals:
 
-* Lorentzian line, Kuramoto kernel: R = sqrt(eps/(1+eps)) (README example 7),
+* Lorentzian line, Kuramoto kernel: R = sqrt(eps/(1+eps)) (docs example 7),
   so d log R / d log eps = (1/2)/(1+eps); threshold 2a = FWHM.
 * Gaussian line of standard deviation sigma, Kuramoto kernel:
   G(Omega) = p(0) int_{-1}^{1} exp(-Omega^2 u^2/(2 sigma^2)) sqrt(1-u^2) du

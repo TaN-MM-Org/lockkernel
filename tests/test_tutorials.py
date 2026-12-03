@@ -35,11 +35,13 @@ def _num(pattern, text):
 
 def _documented(name, out):
     """The output is the one quoted at the top of the script and in the
-    README's Tutorials section."""
+    tutorials page (docs/tutorials.md)."""
     src = (EXAMPLES / name).read_text()
     doc = src.split('"""')[1]
     readme = EXAMPLES.parent / "README.md"
-    text = readme.read_text() if readme.exists() else None
+    text = "".join(p.read_text() for p in [readme, *sorted(
+        (EXAMPLES.parent / "docs").glob("*.md"))]) if readme.exists() \
+        else None
     for line in out.splitlines():
         assert "    " + line in doc, line
         if text is not None:

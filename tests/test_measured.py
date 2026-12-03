@@ -129,7 +129,7 @@ def test_metadata_and_no_matplotlib():
          "print('matplotlib' in sys.modules)"],
         capture_output=True, text=True, check=True)
     version, has_mpl = out.stdout.split()
-    assert version == "1.7.0"
+    assert version == "1.7.1"
     assert has_mpl == "False"
 
 
@@ -489,7 +489,7 @@ def test_tail_from_beta_on_other_line_tops():
     """center_order n: beta = 1/(s-1) for 1 < s < n+1, 1/n beyond, so the
     class value is 1/n and a flat top (n = inf) names a tail for every
     beta > 0.  The default n = 2 gives exactly the 1.6.0 results and
-    messages (README example 5 prints one)."""
+    messages (docs example 5 prints one)."""
     import math
     # flat top: beta below 1/2 names s > 3 (the box line with s = 4 gives
     # beta = 1/3 exactly, test_onset.py)

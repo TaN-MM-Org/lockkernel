@@ -67,7 +67,7 @@ def test_no_synchronisation_below_threshold():
 # New in 1.6.0: the Voigt line in the dynamics.  References: for the
 # conservative kernel the locking integral on a Voigt line is Omega G with
 # G = pi erfcx(y) / (sigma sqrt(2 pi)), y = (gamma + Omega)/(sigma sqrt 2)
-# (the closed form of README example 12, evaluated here by mpmath), and the
+# (the closed form of docs example 12, evaluated here by mpmath), and the
 # stationary R of the branch at a coupling is `branch_at_coupling`, which the
 # tests of test_branch_tools.py hold to that closed form.
 # ---------------------------------------------------------------------------
