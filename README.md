@@ -21,6 +21,11 @@ one asks about that onset:
   exponent say about the system? How many measurements does a target
   error bar need?
 
+Since 1.8.0 it also simulates the oscillators themselves
+(`lockkernel.simulate`: the Kuramoto model for a finite population,
+all-to-all or on a network), so the exact theory can be checked
+against the dynamics.
+
 It has two halves. The **theory half** computes the onset exactly from
 two inputs: the spread of natural frequencies, and the **locking
 kernel**, a function that says how strongly an oscillator follows the

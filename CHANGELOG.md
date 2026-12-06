@@ -5,6 +5,26 @@ form, an exact identity, high-precision quadrature against
 independent closed forms, or seeded simulation; the release notes on
 GitHub carry the full anchor lists.
 
+## 1.8.0 (2026-12-06)
+
+### Added
+
+- `lockkernel.simulate`: the Kuramoto model integrated directly
+  (`simulate_kuramoto`, all-to-all or on a network given by an
+  adjacency matrix, by an exponential fourth-order Runge-Kutta method
+  that takes the free rotation exactly), natural frequencies from any
+  line (`natural_frequencies`) and sweeps over the coupling
+  (`kuramoto_sweep`). The tests hold it to the exact Lorentzian result
+  and to the exact branch of the theory half.
+- Example 20.
+
+### Documented
+
+- On the two-peaked line of example 8, simulations from random phases
+  synchronize below the stationary threshold of the Kuramoto kernel:
+  the theory half finds stationary states and does not test their
+  stability (docs/limits.md).
+
 ## 1.7.1 (2026-12-03)
 
 Documentation only: no code, results or printed output changed.
