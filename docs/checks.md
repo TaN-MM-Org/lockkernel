@@ -1,6 +1,6 @@
 # How the results are checked
 
-263 automated tests run on every push and pull request, on Python 3.9
+268 automated tests run on every push and pull request, on Python 3.9
 to 3.14, and once more on Python 3.10 with the oldest NumPy (1.22.0),
 SciPy (1.8.0) and mpmath (1.2.1) the package allows. The numerical
 checks compare the package with something independent of it: a closed
@@ -9,6 +9,18 @@ exact diagonalisation, or seeded simulation. The rest check that the
 refusals fire, plus checks of the version number, that importing the
 package does not import matplotlib, and that the installed metadata
 lists both license files. The main checks:
+
+**The Kuramoto simulator (new in 1.8.0)**
+- For a Lorentzian line (K_c = 1 exactly) 2000 simulated oscillators
+  give `R` within 0.01 of `sqrt(1 - 1/K)` at K = 1.5 and 3, and below
+  0.1 at K = 0.5; for a Gaussian line, whose threshold is checked
+  against `2/(pi g(0)) = sqrt(8/pi) sigma` (1e-12), 4000 oscillators
+  give `R` within 0.01 of the exact branch at 1.5 and 2 K_c.
+- An all-to-all adjacency matrix (dense and SciPy sparse) gives the
+  phases of the mean-field sum (1e-10); with no coupling the phases
+  rotate exactly (1e-9); halving the step divides the error of a
+  coupled run by 12 to 20 (fourth order).
+
 
 **The exact solution** (30 digits unless stated)
 

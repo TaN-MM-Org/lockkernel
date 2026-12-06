@@ -2,8 +2,8 @@
 
 The top level imports the `measured` names below and the submodules
 `lineshapes`, `kernels`, `parametric` and `measured`. Import
-`lockkernel.cumulant`, `lockkernel.ensemble` and `lockkernel.exact`
-directly.
+`lockkernel.cumulant`, `lockkernel.ensemble`, `lockkernel.exact` and
+`lockkernel.simulate` directly.
 
 **Line shapes and kernels** (`lockkernel.lineshapes`, `lockkernel.kernels`)
 
@@ -120,6 +120,24 @@ directly.
   actually does, with the threshold fitted: `plan_fit` returns a
   `FitPlan` with `sigma_beta`, `sigma_chi_c_rel` and
   `sigma_amplitude_rel` (example 5).
+
+**Kuramoto oscillators** (`lockkernel.simulate`, new in 1.8.0)
+
+- `natural_frequencies(line, n, sampling="quantiles", seed=0)`: n
+  natural frequencies from a line, at its quantiles `(i - 1/2)/n` or
+  drawn at random.
+- `simulate_kuramoto(omega, coupling, t_max, dt, theta0=None, seed=0,
+  adjacency=None, t_average=None, record_every=1)`: integrates
+  `d theta_i/dt = omega_i + (K/N) sum_j A_ij sin(theta_j - theta_i)`
+  (all-to-all by default, or with an adjacency matrix, dense or SciPy
+  sparse) by the Lawson fourth-order Runge-Kutta method, with the free
+  rotation `omega_i t` taken exactly. Returns `R(t)`, the mean and
+  spread of `R` over the averaging window, the final phases and
+  `K dt`. This is the dynamics whose stationary self-consistency is
+  the `kuramoto()` kernel with `chiN = K`.
+- `kuramoto_sweep(line, couplings, n, t_max, dt)`: the steady `R` at
+  each coupling from the same frequencies and starting phases
+  (example 20).
 
 **Quantum spin dynamics** (`lockkernel.cumulant`, `lockkernel.ensemble`,
 `lockkernel.exact`)

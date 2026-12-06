@@ -116,6 +116,21 @@
 
 ## Limits
 
+- `simulate_kuramoto` (since 1.8.0) uses a fixed step: keep `K dt`
+  small (0.1 in the tests). Its result carries the finite-size scatter
+  of N oscillators, about `1/sqrt(N)` below the threshold and smaller
+  above it, and near the threshold the approach to the steady state
+  slows down, so a run must be long compared with `1/(K_c eps)`. It
+  simulates the Kuramoto (sine) coupling only; other kernels of the
+  theory half are self-consistency conditions without a built-in
+  dynamics here (the spin kernel has `lockkernel.cumulant`). The theory
+  half does not test whether a stationary state is stable: on the
+  two-peaked line of example 8 with the Kuramoto kernel, our runs of
+  20000 oscillators from random phases at `chiN = 6` and 8, below
+  the stationary threshold 11.79, synchronized onto the upper branch
+  (R = 0.9077 and 0.9554, the exact upper branch to four digits), so
+  the incoherent state `R = 0`, a stationary solution there, was not
+  stable.
 - The power law `R ~ eps^beta` is the leading behavior near the
   onset. Data taken far above it bend away and bias `beta`. The
   one-decade rule and the residuals guard the fit, not your choice of

@@ -857,3 +857,47 @@ mean-field dynamics at `chiN = 4.5`, below the threshold, stays
 synchronized and settles, within its residual oscillation, on the upper
 branch of the exact solution. The tests hold the two within 5e-3 here
 and at `chiN = 7` (measured 1.6e-3 and 3e-5).
+
+## 20. The oscillators themselves: simulation against the exact branch
+
+```python
+import math
+from lockkernel import kernels, lineshapes, parametric
+from lockkernel.simulate import kuramoto_sweep
+
+# 5000 Kuramoto oscillators, natural frequencies at the quantiles of the line
+lor = lineshapes.lorentzian(1.0)       # half width 1/2: K_c = 1 exactly
+s = kuramoto_sweep(lor, [1.5, 2.0, 3.0], n=5000, t_max=150.0, dt=0.05)
+for k, r, sd in zip(s["coupling"], s["r_mean"], s["r_std"]):
+    print(f"Lorentzian K = {k:.1f}: simulated R = {r:.4f} +/- {sd:.4f}, "
+          f"exact sqrt(1 - 1/K) = {math.sqrt(1 - 1 / k):.4f}")
+
+gau = lineshapes.gaussian(1.0)
+kc = float(parametric.threshold(gau, kernels.kuramoto()))
+s = kuramoto_sweep(gau, [1.2 * kc, 1.5 * kc], n=5000, t_max=150.0, dt=0.05)
+for k, r in zip(s["coupling"], s["r_mean"]):
+    exact = parametric.branch_at_coupling(gau, kernels.kuramoto(), k)[1]
+    print(f"Gaussian K = {k / kc:.1f} K_c: simulated R = {r:.4f}, "
+          f"exact branch {float(exact):.4f}")
+```
+
+```
+Lorentzian K = 1.5: simulated R = 0.5772 +/- 0.0058, exact sqrt(1 - 1/K) = 0.5774
+Lorentzian K = 2.0: simulated R = 0.7072 +/- 0.0048, exact sqrt(1 - 1/K) = 0.7071
+Lorentzian K = 3.0: simulated R = 0.8165 +/- 0.0035, exact sqrt(1 - 1/K) = 0.8165
+Gaussian K = 1.2 K_c: simulated R = 0.6623, exact branch 0.6626
+Gaussian K = 1.5 K_c: simulated R = 0.8498, exact branch 0.8497
+```
+
+New in 1.8.0. `lockkernel.simulate` integrates the Kuramoto model for a
+finite population, so the exact theory can be checked against the
+dynamics it describes. For a Lorentzian line the infinite-population
+answer is the closed form `R = sqrt(1 - K_c/K)`; for a Gaussian line it
+is the exact branch of `lockkernel.parametric` with the `kuramoto()`
+kernel. With 5000 oscillators the simulated order parameter agrees with
+both to about 3e-4, inside its own scatter over time. The tests repeat
+this with 2000 and 4000 oscillators, check that all-to-all coupling
+through an adjacency matrix gives the same phases as the mean-field
+sum, that the free rotation is exact, and that the error falls 2^4
+times per halving of the step.
+
