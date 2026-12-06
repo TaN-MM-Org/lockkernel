@@ -129,7 +129,7 @@ def test_metadata_and_no_matplotlib():
          "print('matplotlib' in sys.modules)"],
         capture_output=True, text=True, check=True)
     version, has_mpl = out.stdout.split()
-    assert version == "1.7.1"
+    assert version == "1.8.0"
     assert has_mpl == "False"
 
 
